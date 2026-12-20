@@ -1,0 +1,39 @@
+{
+  "rules": [
+    {
+      "ref": "free_waf_rule_1",
+      "description": "Block secret and backup files",
+      "expression": "(http.request.uri.path contains \"/.\" and not starts_with(http.request.uri.path, \"/.well-known/\"))\nor (http.request.uri.path.extension in {\"php\" \"php5\" \"php7\" \"phtml\" \"asp\" \"aspx\" \"ashx\" \"jsp\" \"cgi\" \"pl\" \"env\" \"ini\" \"conf\" \"cfg\" \"sql\" \"sqlite\" \"db\" \"bak\" \"backup\" \"old\" \"orig\" \"save\" \"swp\" \"tmp\" \"log\" \"yml\" \"yaml\" \"toml\" \"lock\" \"sh\" \"py\" \"pem\" \"key\" \"p12\" \"pfx\" \"tar\" \"tgz\" \"gz\" \"rar\" \"7z\" \"dump\"})\nor (http.request.uri.path in {\"/package.json\" \"/composer.json\" \"/Dockerfile\" \"/Makefile\" \"/web.config\" \"/mcp.json\" \"/postman_collection.json\" \"/client_secrets.json\" \"/credentials.json\" \"/application_default_credentials.json\" \"/sftp-config.json\" \"/vite.config.js\" \"/webpack.config.js\" \"/angular.json\"})\nor (lower(http.request.uri.path) contains \"private-key\")",
+      "action": "block",
+      "enabled": true
+    },
+    {
+      "ref": "free_waf_rule_2",
+      "description": "Block CMS and admin-panel probes",
+      "expression": "(lower(http.request.uri.path) contains \"/wp-\")\nor (lower(http.request.uri.path) contains \"wlwmanifest\")\nor (lower(http.request.uri.path) contains \"xmlrpc\")\nor (lower(http.request.uri.path) contains \"phpmyadmin\")\nor (lower(http.request.uri.path) contains \"phpinfo\")\nor (lower(http.request.uri.path) contains \"phpunit\")\nor (lower(http.request.uri.path) contains \"/cgi-bin\")\nor (lower(http.request.uri.path) contains \"/actuator\")\nor (lower(http.request.uri.path) contains \"/server-status\")\nor (lower(http.request.uri.path) contains \"/_profiler\")\nor (lower(http.request.uri.path) contains \"/_debugbar\")\nor (lower(http.request.uri.path) contains \"/telescope\")\nor (lower(http.request.uri.path) contains \"/debug/\")\nor (lower(http.request.uri.path) contains \"/solr/\")\nor (lower(http.request.uri.path) contains \"/manager/html\")\nor (lower(http.request.uri.path) contains \"/boaform\")\nor (lower(http.request.uri.path) contains \"/hnap1\")\nor (lower(http.request.uri.path) contains \"/autodiscover\")\nor (lower(http.request.uri.path) contains \"/owa/\")\nor (lower(http.request.uri.path) contains \"/remote/login\")\nor (lower(http.request.uri.path) contains \"/geoserver\")\nor (lower(http.request.uri.path) contains \"/enhancecp\")",
+      "action": "block",
+      "enabled": true
+    },
+    {
+      "ref": "free_waf_rule_3",
+      "description": "Block scanner tools and unused methods",
+      "expression": "(http.request.method in {\"TRACE\" \"TRACK\" \"CONNECT\" \"DEBUG\" \"PROPFIND\" \"PROPPATCH\" \"MKCOL\" \"COPY\" \"MOVE\" \"LOCK\" \"UNLOCK\"})\nor (http.user_agent eq \"\" and not cf.client.bot and not http.host in {\"api.example.com\"})\nor (http.user_agent eq \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36\")\nor (lower(http.user_agent) contains \"zgrab\")\nor (lower(http.user_agent) contains \"masscan\")\nor (lower(http.user_agent) contains \"nuclei\")\nor (lower(http.user_agent) contains \"sqlmap\")\nor (lower(http.user_agent) contains \"nikto\")\nor (lower(http.user_agent) contains \"nmap\")\nor (lower(http.user_agent) contains \"l9scan\")\nor (lower(http.user_agent) contains \"leakix\")\nor (lower(http.user_agent) contains \"censysinspect\")\nor (lower(http.user_agent) contains \"palo alto networks\")\nor (lower(http.user_agent) contains \"wpbot\")\nor (lower(http.user_agent) contains \"(cve-\")",
+      "action": "block",
+      "enabled": true
+    },
+    {
+      "ref": "free_waf_rule_4",
+      "description": "Challenge cloud servers",
+      "expression": "(ip.src.asnum in {14061 16276 24940 51167 63949 20473 9009 132203 45102 37963 136907 212238 207812 202425 62240 47890 210644 211298})\nand not cf.client.bot\nand not starts_with(http.request.uri.path, \"/.well-known/\")\nand not http.host in {\"api.example.com\"}",
+      "action": "managed_challenge",
+      "enabled": true
+    },
+    {
+      "ref": "free_waf_rule_5",
+      "description": "Block attack strings in the URL",
+      "expression": "(lower(url_decode(http.request.uri)) contains \"<script\")\nor (lower(url_decode(http.request.uri)) contains \"javascript:\")\nor (lower(url_decode(http.request.uri)) contains \"onerror=\")\nor (lower(url_decode(http.request.uri)) contains \"union select\")\nor (lower(url_decode(http.request.uri)) contains \"union all select\")\nor (lower(url_decode(http.request.uri)) contains \"information_schema\")\nor (lower(url_decode(http.request.uri)) contains \"sleep(\")\nor (lower(url_decode(http.request.uri)) contains \"../\")\nor (lower(url_decode(http.request.uri)) contains \"/etc/passwd\")\nor (lower(url_decode(http.request.uri)) contains \"/proc/self\")\nor (lower(url_decode(http.request.uri)) contains \"php://\")\nor (lower(url_decode(http.request.uri)) contains \"<?php\")\nor (lower(url_decode(http.request.uri)) contains \"${jndi\")\nor (lower(url_decode(http.request.uri)) contains \"base64_decode(\")",
+      "action": "block",
+      "enabled": true
+    }
+  ]
+}

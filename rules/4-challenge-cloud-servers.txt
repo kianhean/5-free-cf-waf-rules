@@ -1,0 +1,4 @@
+(ip.src.asnum in {14061 16276 24940 51167 63949 20473 9009 132203 45102 37963 136907 212238 207812 202425 62240 47890 210644 211298})
+and not cf.client.bot
+and not starts_with(http.request.uri.path, "/.well-known/")
+and not http.host in {"api.example.com"}
